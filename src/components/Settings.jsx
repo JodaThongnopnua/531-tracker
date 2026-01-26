@@ -19,41 +19,41 @@ function LiftInput({ lift, oneRM, onUpdate }) {
         </div>
       </div>
 
-      <div className="flex items-center gap-3">
+      {/* Input with value */}
+      <div className="mb-3">
+        <input
+          type="number"
+          value={oneRM}
+          onChange={(e) => onUpdate(lift, Number(e.target.value))}
+          step={5}
+          min={45}
+          className="w-full bg-gray-800 rounded-lg px-4 py-4 text-3xl font-bold text-center"
+        />
+      </div>
+
+      {/* Adjustment buttons */}
+      <div className="grid grid-cols-4 gap-2">
         <button
           onClick={() => adjust(-10)}
-          className="w-12 h-12 bg-gray-600 hover:bg-gray-500 rounded-lg text-xl font-bold"
+          className="py-3 bg-gray-600 hover:bg-gray-500 active:bg-gray-400 rounded-lg text-lg font-bold"
         >
           -10
         </button>
         <button
           onClick={() => adjust(-5)}
-          className="w-12 h-12 bg-gray-600 hover:bg-gray-500 rounded-lg text-lg font-bold"
+          className="py-3 bg-gray-600 hover:bg-gray-500 active:bg-gray-400 rounded-lg text-lg font-bold"
         >
           -5
         </button>
-
-        <div className="flex-1 text-center">
-          <input
-            type="number"
-            value={oneRM}
-            onChange={(e) => onUpdate(lift, Number(e.target.value))}
-            step={5}
-            min={45}
-            className="w-full bg-gray-800 rounded-lg px-4 py-3 text-2xl font-bold text-center"
-          />
-          <div className="text-gray-500 text-xs mt-1">1RM (lbs)</div>
-        </div>
-
         <button
           onClick={() => adjust(5)}
-          className="w-12 h-12 bg-gray-600 hover:bg-gray-500 rounded-lg text-lg font-bold"
+          className="py-3 bg-gray-600 hover:bg-gray-500 active:bg-gray-400 rounded-lg text-lg font-bold"
         >
           +5
         </button>
         <button
           onClick={() => adjust(10)}
-          className="w-12 h-12 bg-gray-600 hover:bg-gray-500 rounded-lg text-xl font-bold"
+          className="py-3 bg-gray-600 hover:bg-gray-500 active:bg-gray-400 rounded-lg text-lg font-bold"
         >
           +10
         </button>
@@ -100,7 +100,7 @@ export default function Settings({ lifts, onUpdateLift, onBumpLifts, onResetData
       <div className="bg-gray-800 rounded-xl p-6">
         <h2 className="text-xl font-bold mb-2">End of Cycle</h2>
         <p className="text-gray-400 text-sm mb-4">
-          After completing an 8-week mesocycle, bump your 1RMs to continue progressing.
+          After completing a 4-week cycle, bump your 1RMs to continue progressing.
         </p>
 
         <button
@@ -110,22 +110,22 @@ export default function Settings({ lifts, onUpdateLift, onBumpLifts, onResetData
           Bump 1RMs (+10 lower / +5 upper)
         </button>
 
-        <div className="mt-4 grid grid-cols-4 gap-2 text-center text-sm">
-          <div>
-            <div className="text-gray-500">Squat</div>
-            <div className="text-green-400">+10 lbs</div>
+        <div className="mt-4 grid grid-cols-2 gap-2 text-center text-sm">
+          <div className="bg-gray-700 rounded-lg py-2">
+            <div className="text-gray-400">Squat</div>
+            <div className="text-green-400 font-bold">+10 lbs</div>
           </div>
-          <div>
-            <div className="text-gray-500">Bench</div>
-            <div className="text-green-400">+5 lbs</div>
+          <div className="bg-gray-700 rounded-lg py-2">
+            <div className="text-gray-400">Deadlift</div>
+            <div className="text-green-400 font-bold">+10 lbs</div>
           </div>
-          <div>
-            <div className="text-gray-500">Deadlift</div>
-            <div className="text-green-400">+10 lbs</div>
+          <div className="bg-gray-700 rounded-lg py-2">
+            <div className="text-gray-400">Bench</div>
+            <div className="text-green-400 font-bold">+5 lbs</div>
           </div>
-          <div>
-            <div className="text-gray-500">Press</div>
-            <div className="text-green-400">+5 lbs</div>
+          <div className="bg-gray-700 rounded-lg py-2">
+            <div className="text-gray-400">Press</div>
+            <div className="text-green-400 font-bold">+5 lbs</div>
           </div>
         </div>
       </div>

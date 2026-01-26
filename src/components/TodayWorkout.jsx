@@ -4,19 +4,24 @@ import { formatPlates } from '../utils/plateCalculator';
 
 function SetRow({ weight, reps, percent, isAmrap, isWarmup }) {
   return (
-    <div className={`flex items-center justify-between py-2 px-3 rounded ${
+    <div className={`py-2 px-3 rounded ${
       isWarmup ? 'bg-gray-700/50' : isAmrap ? 'bg-blue-900/50' : 'bg-gray-700'
     }`}>
-      <div className="flex items-center gap-3">
-        <span className="text-xl font-bold w-20">{weight} lbs</span>
-        <span className={`px-2 py-0.5 rounded text-sm ${
-          isAmrap ? 'bg-blue-600' : 'bg-gray-600'
-        }`}>
-          {reps} {isAmrap ? 'AMRAP' : 'reps'}
-        </span>
-        <span className="text-gray-500 text-sm">{percent}%</span>
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <span className="text-lg font-bold">{weight}</span>
+          <span className="text-gray-400 text-sm">lbs</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="text-gray-500 text-sm">{percent}%</span>
+          <span className={`px-2 py-0.5 rounded text-sm ${
+            isAmrap ? 'bg-blue-600' : 'bg-gray-600'
+          }`}>
+            {reps} {isAmrap ? 'AMRAP' : 'reps'}
+          </span>
+        </div>
       </div>
-      <div className="text-gray-400 text-sm font-mono">
+      <div className="text-gray-400 text-xs font-mono mt-1">
         {formatPlates(weight)}
       </div>
     </div>
@@ -62,15 +67,16 @@ function LiftSection({ title, workout, isMain }) {
           <div className="text-gray-500 text-xs uppercase mb-2">BBB ({workout.bbb.percent}%)</div>
           <div className="bg-gray-700/50 rounded p-3">
             <div className="flex items-center justify-between">
-              <div>
-                <span className="text-xl font-bold">{workout.bbb.weight} lbs</span>
-                <span className="text-gray-400 ml-2">
-                  {workout.bbb.sets} × {workout.bbb.reps}
-                </span>
+              <div className="flex items-center gap-2">
+                <span className="text-lg font-bold">{workout.bbb.weight}</span>
+                <span className="text-gray-400 text-sm">lbs</span>
               </div>
-              <div className="text-gray-400 text-sm font-mono">
-                {formatPlates(workout.bbb.weight)}
-              </div>
+              <span className="text-gray-300 px-2 py-0.5 bg-gray-600 rounded text-sm">
+                {workout.bbb.sets} × {workout.bbb.reps}
+              </span>
+            </div>
+            <div className="text-gray-400 text-xs font-mono mt-1">
+              {formatPlates(workout.bbb.weight)}
             </div>
           </div>
         </div>

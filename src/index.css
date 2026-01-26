@@ -4,4 +4,15 @@
 
 body {
   @apply bg-gray-900 text-gray-100;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Safe area for devices with notches/home indicators */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Prevent zoom on input focus on iOS */
+input[type="number"] {
+  font-size: 16px;
 }

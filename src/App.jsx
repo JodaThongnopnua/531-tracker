@@ -87,16 +87,16 @@ export default function App() {
       </main>
 
       {/* Bottom Navigation */}
-      <nav className="fixed bottom-0 left-0 right-0 bg-gray-800 border-t border-gray-700">
+      <nav className="fixed bottom-0 left-0 right-0 bg-gray-800 border-t border-gray-700 pb-safe">
         <div className="max-w-2xl mx-auto flex">
           {TABS.map(tab => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex-1 py-3 text-center transition-colors ${
+              className={`flex-1 py-3 text-center transition-colors active:bg-gray-600 ${
                 activeTab === tab.id
                   ? 'text-blue-400 bg-gray-700/50'
-                  : 'text-gray-400 hover:text-gray-300'
+                  : 'text-gray-400'
               }`}
             >
               <div className="text-xl">{tab.icon}</div>
