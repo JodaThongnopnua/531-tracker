@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useAuth } from '../hooks/useAuth';
 import { calculateTM, formatLiftName } from '../utils/calculations';
 
 const LIFTS = ['squat', 'bench', 'deadlift', 'press'];
@@ -62,8 +63,37 @@ function LiftInput({ lift, oneRM, onUpdate }) {
   );
 }
 
-export default function Settings({ lifts, onUpdateLift, onBumpLifts, onResetData }) {
+export default function Settings({ lifts, onUpdateLift, onBumpLifts, syncStatus, lastSyncTime }) {
   const [showReset, setShowReset] = useState(false);
+  const { user, signOut } = useAuth();
+
+  const handleSignOut = async () => {
+    if (window.confirm('Sign out of your account?')) {
+      try {
+        await signOut();
+      } catch (error) {
+        console.error('Error signing out:', error);
+      }
+    }
+  };
+
+  const getSyncStatusText = () => {
+    if (!lastSyncTime) return 'Not synced yet';
+
+    const seconds = Math.floor((new Date() - lastSyncTime) / 1000);
+
+    if (seconds < 10) return 'Synced just now';
+    if (seconds < 60) return `Synced ${seconds}s ago`;
+
+    const minutes = Math.floor(seconds / 60);
+    if (minutes < 60) return `Synced ${minutes}m ago`;
+
+    const hours = Math.floor(minutes / 60);
+    if (hours < 24) return `Synced ${hours}h ago`;
+
+    const days = Math.floor(hours / 24);
+    return `Synced ${days}d ago`;
+  };
 
   const handleCycleBump = () => {
     // Standard progression: 10 lbs for lower body, 5 lbs for upper body
@@ -77,6 +107,44 @@ export default function Settings({ lifts, onUpdateLift, onBumpLifts, onResetData
 
   return (
     <div className="space-y-4">
+      {/* Account Info */}
+      <div className="bg-gray-800 rounded-xl p-6">
+        <h2 className="text-xl font-bold mb-4">Account</h2>
+
+        <div className="space-y-3">
+          <div>
+            <p className="text-sm text-gray-400">Signed in as</p>
+            <p className="font-medium">{user?.displayName || 'User'}</p>
+            <p className="text-sm text-gray-500">{user?.email}</p>
+          </div>
+
+          <div className="pt-3 border-t border-gray-700">
+            <p className="text-sm text-gray-400 mb-1">Sync Status</p>
+            <p className="text-sm">
+              {syncStatus === 'synced' && (
+                <span className="text-green-400">{getSyncStatusText()}</span>
+              )}
+              {syncStatus === 'syncing' && (
+                <span className="text-blue-400">Syncing...</span>
+              )}
+              {syncStatus === 'offline' && (
+                <span className="text-yellow-400">Offline</span>
+              )}
+              {syncStatus === 'error' && (
+                <span className="text-red-400">Sync error</span>
+              )}
+            </p>
+          </div>
+
+          <button
+            onClick={handleSignOut}
+            className="w-full py-2 bg-gray-700 hover:bg-gray-600 rounded-lg text-sm text-red-400 font-medium"
+          >
+            Sign Out
+          </button>
+        </div>
+      </div>
+
       {/* 1RM Settings */}
       <div className="bg-gray-800 rounded-xl p-6">
         <h2 className="text-xl font-bold mb-4">1RM Settings</h2>
@@ -130,41 +198,13 @@ export default function Settings({ lifts, onUpdateLift, onBumpLifts, onResetData
         </div>
       </div>
 
-      {/* Reset Data */}
+      {/* Info */}
       <div className="bg-gray-800 rounded-xl p-6">
-        <h2 className="text-xl font-bold mb-2">Data Management</h2>
-
-        {!showReset ? (
-          <button
-            onClick={() => setShowReset(true)}
-            className="text-red-400 hover:text-red-300 text-sm"
-          >
-            Reset all data...
-          </button>
-        ) : (
-          <div className="bg-red-900/30 rounded-lg p-4">
-            <p className="text-red-300 mb-3">
-              This will reset all data to defaults for all users. This cannot be undone.
-            </p>
-            <div className="flex gap-2">
-              <button
-                onClick={() => {
-                  onResetData();
-                  setShowReset(false);
-                }}
-                className="px-4 py-2 bg-red-600 hover:bg-red-500 rounded-lg font-bold"
-              >
-                Yes, Reset Everything
-              </button>
-              <button
-                onClick={() => setShowReset(false)}
-                className="px-4 py-2 bg-gray-600 hover:bg-gray-500 rounded-lg"
-              >
-                Cancel
-              </button>
-            </div>
-          </div>
-        )}
+        <h2 className="text-xl font-bold mb-2">About</h2>
+        <p className="text-gray-400 text-sm">
+          Your workout data is automatically synced across all your devices using Firebase.
+          Changes are saved in real-time and work offline.
+        </p>
       </div>
     </div>
   );

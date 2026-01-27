@@ -89,9 +89,25 @@ export default function TodayWorkout({ lifts }) {
   const [week, setWeek] = useState(1);
   const [selectedDay, setSelectedDay] = useState(null);
 
+  // Check if user has set their 1RMs
+  const hasLiftsSet = Object.values(lifts).some(lift => lift.oneRM > 0);
+
   const workout = selectedDay !== null
     ? generateWorkout(week, selectedDay, lifts)
     : null;
+
+  // Show empty state if no lifts are set
+  if (!hasLiftsSet) {
+    return (
+      <div className="bg-gray-800 rounded-xl p-8 text-center">
+        <div className="text-5xl mb-4">🏋️</div>
+        <h2 className="text-xl font-bold mb-2">Set Your 1RMs</h2>
+        <p className="text-gray-400 mb-4">
+          Configure your one-rep maxes in Settings to start tracking your workouts.
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-4">
