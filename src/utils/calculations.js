@@ -79,10 +79,27 @@ export const WARMUP_SETS = [
 ];
 
 /**
- * BBB (Boring But Big) supplemental - 5 sets of 5 at 65% TM
+ * BBB (Boring But Big) supplemental - 5 sets of 5
+ * Get BBB percentage based on week (increases 5% each week, except deload week 4)
+ * @param {number} week - Week number (1-4)
+ * @param {string} lift - Lift name ('squat', 'bench', 'press', 'deadlift')
+ * @returns {number} - BBB percentage as decimal (e.g., 0.65)
  */
+export function getBBBPercent(week, lift) {
+  // BBB increases 5% each week for all lifts
+  switch (week) {
+    case 1:
+      return 0.65; // 65%
+    case 2:
+      return 0.70; // 70%
+    case 3:
+      return 0.75; // 75%
+    default:
+      return 0.65; // Default to 65% (for deload week, etc.)
+  }
+}
+
 export const BBB_SETS = {
-  percent: 0.65,
   sets: 5,
   reps: 5
 };
@@ -139,6 +156,7 @@ export function generateWorkout(week, dayIndex, lifts) {
   const secondaryTM = calculateTM(lifts[secondaryLift].oneRM);
 
   // Generate main lift workout
+  const mainBBBPercent = getBBBPercent(week, mainLift);
   const mainWorkout = {
     lift: mainLift,
     trainingMax: mainTM,
@@ -154,14 +172,15 @@ export function generateWorkout(week, dayIndex, lifts) {
       isAmrap: set.isAmrap || false
     })),
     bbb: weekPattern.isDeload ? null : {
-      weight: calculateWeight(mainTM, BBB_SETS.percent),
+      weight: calculateWeight(mainTM, mainBBBPercent),
       sets: BBB_SETS.sets,
       reps: BBB_SETS.reps,
-      percent: Math.round(BBB_SETS.percent * 100)
+      percent: Math.round(mainBBBPercent * 100)
     }
   };
 
   // Generate secondary lift workout (full 5/3/1 like main lift)
+  const secondaryBBBPercent = getBBBPercent(week, secondaryLift);
   const secondaryWorkout = {
     lift: secondaryLift,
     trainingMax: secondaryTM,
@@ -177,10 +196,10 @@ export function generateWorkout(week, dayIndex, lifts) {
       isAmrap: set.isAmrap || false
     })),
     bbb: weekPattern.isDeload ? null : {
-      weight: calculateWeight(secondaryTM, BBB_SETS.percent),
+      weight: calculateWeight(secondaryTM, secondaryBBBPercent),
       sets: BBB_SETS.sets,
       reps: BBB_SETS.reps,
-      percent: Math.round(BBB_SETS.percent * 100)
+      percent: Math.round(secondaryBBBPercent * 100)
     }
   };
 
