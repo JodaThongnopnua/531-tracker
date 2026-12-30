@@ -92,6 +92,7 @@ export default function App() {
         return (
           <Settings
             lifts={lifts}
+            prHistory={prHistory}
             onUpdateLift={updateLift}
             onBumpLifts={bumpLifts}
             syncStatus={syncStatus}

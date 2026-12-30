@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../hooks/useAuth';
 import { calculateTM, formatLiftName } from '../utils/calculations';
+import { prHistoryToCsv, downloadCsv } from '../utils/exportCsv';
 
 const LIFTS = ['squat', 'bench', 'deadlift', 'press'];
 
@@ -63,7 +64,7 @@ function LiftInput({ lift, oneRM, onUpdate }) {
   );
 }
 
-export default function Settings({ lifts, onUpdateLift, onBumpLifts, syncStatus, lastSyncTime }) {
+export default function Settings({ lifts, prHistory, onUpdateLift, onBumpLifts, syncStatus, lastSyncTime }) {
   const [showReset, setShowReset] = useState(false);
   const { user, signOut } = useAuth();
 
@@ -93,6 +94,11 @@ export default function Settings({ lifts, onUpdateLift, onBumpLifts, syncStatus,
 
     const days = Math.floor(hours / 24);
     return `Synced ${days}d ago`;
+  };
+
+  const handleExport = () => {
+    const date = new Date().toISOString().split('T')[0];
+    downloadCsv(prHistoryToCsv(prHistory), `531-workouts-${date}.csv`);
   };
 
   const handleCycleBump = () => {
@@ -196,6 +202,22 @@ export default function Settings({ lifts, onUpdateLift, onBumpLifts, syncStatus,
             <div className="text-green-400 font-bold">+5 lbs</div>
           </div>
         </div>
+      </div>
+
+      {/* Export */}
+      <div className="bg-gray-800 rounded-xl p-6">
+        <h2 className="text-xl font-bold mb-2">Export Data</h2>
+        <p className="text-gray-400 text-sm mb-4">
+          Download your logged workouts ({prHistory.length} {prHistory.length === 1 ? 'entry' : 'entries'}) as a CSV file.
+        </p>
+
+        <button
+          onClick={handleExport}
+          disabled={prHistory.length === 0}
+          className="w-full py-3 bg-blue-600 hover:bg-blue-500 disabled:bg-gray-700 disabled:text-gray-500 rounded-lg font-bold"
+        >
+          Export Workouts (CSV)
+        </button>
       </div>
 
       {/* Info */}
